@@ -1,0 +1,3 @@
+# Privacy and safety
+
+The current practice build does not request camera, microphone or location permissions and does not capture or upload camera frames. Future AR builds must process frames locally, never identify strangers, target only registered opted-in participants, discard frames after inference and avoid exact GPS collection. Play only in a safe open area; do not run while looking at the screen; avoid roads, stairs and hazards.
