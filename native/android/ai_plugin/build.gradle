@@ -1,0 +1,6 @@
+// Root build file for the ATLAS AR on-device vision plugin.
+// Build the AAR with:  gradle :plugin:assembleRelease
+plugins {
+    id 'com.android.library' version '8.2.1' apply false
+    id 'org.jetbrains.kotlin.android' version '1.9.22' apply false
+}

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "models": [
+    {
+      "id": "atlas_yolo11n_pose_int8",
+      "target": "android",
+      "task": "pose",
+      "base": "yolo11n-pose.pt",
+      "license": "AGPL-3.0",
+      "format": "tflite-int8",
+      "path": "models/detection/atlas_yolo11n_pose_int8.tflite",
+      "input": [1, 640, 640, 3],
+      "keypoints": 17,
+      "bundled": false,
+      "sha256": null,
+      "size_bytes": null
+    },
+    {
+      "id": "atlas_yolo11n_pose_int8_coreml",
+      "target": "ios",
+      "task": "pose",
+      "base": "yolo11n-pose.pt",
+      "license": "AGPL-3.0",
+      "format": "coreml-mlpackage",
+      "path": "models/detection/atlas_yolo11n_pose_int8.mlpackage",
+      "input": [1, 640, 640, 3],
+      "keypoints": 17,
+      "bundled": false,
+      "sha256": null,
+      "size_bytes": null
+    }
+  ]
+}
