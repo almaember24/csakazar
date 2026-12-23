@@ -1,7 +1,0 @@
-// Root build file for the ATLAS AR Android native plugins.
-// Build the AAR with:  gradle :plugin:assembleRelease
-// Requirements: JDK 17, Android SDK (platform 34, build-tools 34.0.0), Gradle 8.2+.
-plugins {
-    id 'com.android.library' version '8.2.1' apply false
-    id 'org.jetbrains.kotlin.android' version '1.9.22' apply false
-}
