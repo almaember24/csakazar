@@ -94,13 +94,19 @@ body {
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <script>
 addEventListener('DOMContentLoaded', () => {
+  const css = document.createElement('style');
+  css.textContent = '#rot{display:none;position:fixed;inset:0;z-index:20;background:#0b0e14;color:#e8a33d;font:bold 22px sans-serif;align-items:center;justify-content:center;text-align:center;padding:24px}@media (orientation:portrait) and (pointer:coarse){#rot{display:flex}}';
+  document.head.appendChild(css);
+  const rot = document.createElement('div');
+  rot.id = 'rot'; rot.textContent = '⟳ ROTATE YOUR PHONE';
+  document.body.appendChild(rot);
   const el = document.documentElement;
   const req = el.requestFullscreen || el.webkitRequestFullscreen;
   if (!req || !matchMedia('(pointer: coarse)').matches) return;
   const b = document.createElement('button');
   b.id = 'fs'; b.textContent = '⛶ FULLSCREEN';
   b.style.cssText = 'position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:8px;z-index:10;padding:10px 14px;background:#ff8a1f;color:#fff;border:0;border-radius:6px;font:bold 14px sans-serif';
-  b.onclick = () => req.call(el);
+  b.onclick = () => Promise.resolve(req.call(el)).then(() => screen.orientation.lock('landscape')).catch(() => {});
   const upd = () => { b.style.display = (document.fullscreenElement || document.webkitFullscreenElement) ? 'none' : 'block'; };
   document.addEventListener('fullscreenchange', upd);
   document.addEventListener('webkitfullscreenchange', upd);
@@ -125,7 +131,7 @@ addEventListener('DOMContentLoaded', () => {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":8926140,"index.wasm":32196286},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":13566028,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
